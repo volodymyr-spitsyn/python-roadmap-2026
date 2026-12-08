@@ -11,15 +11,20 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-      - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
 
   - repo: local
     hooks:
+      - id: end-of-file-fixer
+        name: end-of-file-fixer
+        entry: uv run --locked python -m pre_commit_hooks.end_of_file_fixer
+        language: system
+        types: [text]
+
       - id: pyright
         name: pyright
-        entry: uv run --locked pyright
+        entry: uv run --locked python -m pyright
         language: system
         types: [python]
         pass_filenames: false
