@@ -1,43 +1,113 @@
-# 1 task
-text = "  Python Backend Developer  "
+# # 1 task - str
+# text = "  Python Backend Developer  "
+#
+# result = len(text)
+# print(result)
+#
+# upper_text = text.upper()
+# print(upper_text)
+#
+# lower_text = text.lower()
+# print(lower_text)
+#
+# new_text = text.strip()
+#
+# replace_text = text.replace("Backend", "AI")
+# print(replace_text)
+#
+# split_text = text.split()
+# print(split_text)
+#
+# text_join = "-".join(split_text)
+#
+# print(text_join)
+# # Python-Backend-Developer
+# # separator.join(iterable_of_strings) - КОНСТРУКЦИЯ
+#
+#
+# # 2 task - str
+# name = "Volodymyr"
+# age = 25
+# balance = 1234.56789
+#
+# print(f"My name is {name} and I am {age} years old.")
+#
+# print(f"{name=}, {age=}")
+#
+# print(f"{balance:.2f}")
+# print(f"{balance:12.2f}")
+# print(f"{balance:_>12.2f}")
+#
+# number = 255
+#
+# print(f"{number:#x}")
+# print(f"{number:08b}")
 
-result = len(text)
-print(result)
 
-upper_text = text.upper()
-print(upper_text)
+# 3 task - Collections
+products = ["Laptop", "Mouse", "Keyboard"]
 
-lower_text = text.lower()
-print(lower_text)
+products.append("Monitor")
+print(products)
 
-new_text = text.replace(" ", "")
-print(new_text)
+products.insert(1, "Headphones")
+print(products)
 
-replace_text = text.replace("Backend", "AI")
-print(replace_text)
+products.remove("Mouse")
+print(products)
 
-split_text = text.split()
-print(split_text)
+products.pop()
+print(products)
 
-text_join = "-".join(text)
-print(text_join)
+products.sort()
+print(products)
 
+new_products = products[0:2]
+print(new_products)
 
-# 2 task
-name = "Volodymyr"
-age = 25
-balance = 1234.56789
+products.reverse()
+print(products)
 
-print(f"My {name} is and I am {age} years old")
+# --- Tuple ---
+point = (10, 20)
+x, y = point
+print(x, y)
+new_point = (42,)
+print(type(new_point))
 
-print(f"{name=}, {age=}")
+# ---Set---
+group_a = {101, 102, 103, 104}
+group_b = {103, 104, 105, 106}
+print(group_a & group_b)
+print(group_a | group_b)
+print(group_a - group_b)
+group_a.add(107)
+print(group_a)
+group_b.discard(107)
+print(group_b)
 
-print(f"{balance:2.f}")
+# ---Dict---
+user = {
+    "id": 1,
+    "name": "Volodymyr",
+    "age": 25,
+}
 
-print(f"{balance:12.2f}")
+print(user["id"])
+# print(user["email"])
+print(user.get("email"))
+print(user.get("email", "not provided"))
+user["city"] = "Kyiv"
+user["age"] = 26
+print(user)
 
-print(f"{balance:_>10.2f}")
+for key, value in user.items():
+    print(key, value)
 
-number = 255
+extra = {
+    "role": "Backend Developer",
+    "active": True,
+}
 
-print(f"{number:#x}")
+merged = user | extra
+print(merged)
