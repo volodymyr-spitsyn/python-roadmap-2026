@@ -166,15 +166,65 @@
 # match user:
 #     case User(username=username, age=age) if age >= 18:
 #         print(f"Age: {age}")
-#     case User (username=username, age=age) if age < 18:
+#     case User (username=username, age=age) if age <
+#
+#     18:
 #         print(f"Age: {age}")
 #     case _:
 #         print("Invalid age")
 
 
 # 5 Task - *args **kwargs
-
+#
+#
 # def calculate_average(*args):
+#     return sum(args) / len(args)
 #
 #
-# def create_profile
+# def create_profile(**kwargs):
+#     return kwargs
+#
+#
+# def process_data(name, *args, **kwargs):
+#     return name, args, kwargs
+#
+#
+# print(calculate_average(2, 6, 2, 21, 5))
+#
+# print(create_profile(name="Alex", age=12))
+#
+# print(process_data("Clark", 22, 130, 70, age=12))
+#
+#
+# # 6 task - / pos only + kw only *
+#
+#
+# def create_order(user_id, /, product, *, quantity, discount=0):
+#     return {
+#         "user_id": user_id,
+#         "product": product,
+#         "quantity": quantity,
+#         "discount": discount,
+#     }
+#
+#
+# print(create_order(1, "Apple", quantity=5, discount=0))
+# print(create_order(2, product="Beans", quantity=1, discount=15))
+# # print(create_order(user_id = 3, product = "Beans", quantity=1, discount=15))
+#
+#
+# def create_counter():
+#     count = [0]
+#
+#     def increment():
+#         count[0] += 1
+#         return count[0]
+#
+#     return increment
+#
+#
+# counter = create_counter()
+#
+# print(counter())  # 1
+# print(counter())  # 2
+# print(counter())  # 3
