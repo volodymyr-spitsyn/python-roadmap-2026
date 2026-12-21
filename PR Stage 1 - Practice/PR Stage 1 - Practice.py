@@ -197,7 +197,7 @@
 #
 #
 # # 6 task - / pos only + kw only *
-#
+
 #
 # def create_order(user_id, /, product, *, quantity, discount=0):
 #     return {
@@ -208,11 +208,11 @@
 #     }
 #
 #
-# print(create_order(1, "Apple", quantity=5, discount=0))
-# print(create_order(2, product="Beans", quantity=1, discount=15))
+# print(create_order(1, "Apple", quantity=5, discount=0)) # positional only
+# print(create_order(2, product="Beans", quantity=1, discount=15)) # keyword only
 # # print(create_order(user_id = 3, product = "Beans", quantity=1, discount=15))
 #
-#
+
 # def create_counter():
 #     count = [0]
 #
@@ -228,3 +228,44 @@
 # print(counter())  # 1
 # print(counter())  # 2
 # print(counter())  # 3
+
+
+# def create_counter():
+#     count = 0
+#
+#     def increment():
+#         nonlocal count
+#         count += 1
+#         return count
+#
+#     return increment
+#
+# counter = create_counter()
+#
+# print(counter())  # 1
+# print(counter())  # 2
+# print(counter())  # 3
+
+# def create_wallet(owner, /, *, balance=0):
+#
+#     def deposit(amount):
+#         nonlocal balance
+#
+#         balance += amount
+#
+#         return balance
+#
+#     return deposit
+#
+#
+# alex_wallet = create_wallet("Alex", balance=100)
+# bob_wallet = create_wallet("Bob", balance=200)
+# charlie_wallet = create_wallet("Charlie", balance=300)
+#
+# print(alex_wallet(50))
+# print(bob_wallet(50))
+# print(charlie_wallet(50))
+#
+#
+
+# 7 Task - Exceptions
