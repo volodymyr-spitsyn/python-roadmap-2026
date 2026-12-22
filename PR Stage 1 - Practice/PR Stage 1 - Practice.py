@@ -269,3 +269,63 @@
 #
 
 # 7 Task - Exceptions
+#
+# def process_payment(amount, balance):
+#     if amount <= 0:
+#         raise ValueError("Amount must be positive")
+#     elif amount > balance:
+#         raise ValueError("Insufficient balance")
+#
+#     return balance - amount
+#
+#
+# try:
+#     result = process_payment(100, 500)
+#     print(result)
+# except ValueError as error:
+#     print(error)
+#
+#
+# try:
+#     result = process_payment(600, 500)
+#     print(result)
+# except ValueError as error:
+#     print(error)
+#
+#
+# try:
+#     result = process_payment(-50, 500)
+#     print(result)
+# except ValueError as error:
+#     print(error)
+
+
+# 8 Task - Context Manager
+#
+# from contextlib import contextmanager
+#
+# @contextmanager
+# def operation():
+#     print("Operation started")
+#     yield
+#     print("Operation finished")
+#
+# with operation():
+#     print("Inside")
+#
+#
+# class DatabaseConnection:
+#     def __enter__(self):
+#         print("Database connected")
+#         return self
+#
+#     def __exit__(self, exc_type, exc_val, exc_tb):
+#         print("Database disconnected")
+#
+#         if exc_type is not None:
+#             print(f"Error: {exc_val}")
+#
+#         return False
+#
+# with DatabaseConnection() as db:
+#     print("Executing query")
